@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورقة عمل إلكترونية: ما هو الملف؟</title>
+  <style>
+    :root {
+      --bg: #FBF3DE;
+      --card: #FFFFFF;
+      --ink: #1F2937;
+      --muted: #6B7280;
+      --orange: #EE9044;
+      --blue: #55ACEE;
+      --green: #78C26A;
+      --amber: #F7D046;
+      --danger: #E11D48;
+      --border: #E5E7EB;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid #FDBA74;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 6px 0 10px;
+      font-size: 1.8rem;
+      color: #111827;
+    }
+
+    .definition-box {
+      background: #FFFBEB;
+      border-right: 6px solid var(--amber);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 1.05rem;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .optional-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .optional-name input {
+      border: 1.5px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.95rem;
+      width: 190px;
+    }
+
+    .score-pill {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #6EE7B7;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .levels { grid-template-columns: 1fr; }
+    }
+
+    .level-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: right;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-family: inherit;
+    }
+
+    .level-btn:hover { transform: translateY(-2px); }
+
+    .level-btn.active.support { border-color: var(--blue); background: #F0F9FF; }
+    .level-btn.active.standard { border-color: var(--orange); background: #FFF7ED; }
+    .level-btn.active.advanced { border-color: var(--green); background: #F0FDF4; }
+
+    .level-title { font-weight: 800; font-size: 1.05rem; display: block; }
+    .level-desc { font-size: 0.88rem; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 800;
+      color: #374151;
+      font-size: 1rem;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .visual-clue {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #F9FAFB;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      font-size: 1.4rem;
+    }
+
+    .visual-clue span.label {
+      font-size: 0.95rem;
+      color: #4B5563;
+      font-weight: 600;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #F9FAFB;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .option-btn:hover { background: #F3F4F6; }
+    .option-btn.correct { background: #DCFCE7; border-color: #22C55E; color: #14532D; font-weight: 700; }
+    .option-btn.wrong { background: #FFE4E6; border-color: #F43F5E; color: #881337; }
+
+    .order-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: #EEF2FF;
+      border: 1.5px solid #93C5FD;
+      color: #1E3A8A;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.selected {
+      background: #DBEAFE;
+      opacity: 0.65;
+    }
+
+    .picked-box {
+      min-height: 52px;
+      border: 2px dashed #CBD5E1;
+      border-radius: 14px;
+      padding: 10px;
+      background: #F8FAFC;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .action-btn {
+      background: #111827;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .action-btn.secondary {
+      background: #E5E7EB;
+      color: #111827;
+      margin-right: 8px;
+    }
+
+    .hint-btn {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: #DCFCE7; color: #166534; }
+    .feedback.no { background: #FEF2F2; color: #991B1B; }
+    .feedback.hint { background: #FFFBEB; color: #92400E; }
+
+    .summary-card {
+      text-align: center;
+      background: #FFFFFF;
+      border: 2px solid var(--green);
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">ورقة عمل إلكترونية • الحوسبة وتكنولوجيا المعلومات</div>
+      <h1>ما هو الملف؟</h1>
+      <p style="margin:0; color:#4B5563;">اختر المستوى المناسب لك وابدأ الحل مباشرةً — لا يلزم كتابة الاسم.</p>
+
+      <div class="definition-box">
+        <strong>تذكّر:</strong> الملف هو (<strong>نصوص، صور، صوت أو فيديو</strong>) تم حفظه في جهاز الحاسوب في مكان يُدعى <strong>ذاكرة الحاسوب</strong>.
+      </div>
+
+      <div class="top-bar">
+        <div class="optional-name">
+          <label for="studentName">الاسم (اختياري):</label>
+          <input id="studentName" type="text" placeholder="يمكن تركه فارغًا" />
+        </div>
+        <div class="score-pill" id="scoreDisplay">النقاط: 0</div>
+      </div>
+    </header>
+
+    <div class="levels">
+      <button class="level-btn support active" onclick="setLevel('support', this)">
+        <span class="level-title">🌱 مستوى: يحتاج دعمًا</span>
+        <span class="level-desc">صور واضحة، تلميحات مساعدة، وخطوات بسيطة</span>
+      </button>
+      <button class="level-btn standard" onclick="setLevel('standard', this)">
+        <span class="level-title">⭐ مستوى: متوسط</span>
+        <span class="level-desc">أسئلة فهم وتركيب تعريف الملف بالترتيب</span>
+      </button>
+      <button class="level-btn advanced" onclick="setLevel('advanced', this)">
+        <span class="level-title">🚀 مستوى: متقدم</span>
+        <span class="level-desc">تعليل، أمثلة جديدة، وإعادة صياغة التعريف</span>
+      </button>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="summary-card">
+      <h2 style="margin-top:0;">بطاقة الإنجاز</h2>
+      <p id="summaryText">أجب عن الأسئلة لتجميع النقاط ورؤية مستوى إتقانك لتعريف الملف.</p>
+      <button class="action-btn secondary" onclick="resetWorksheet()">إعادة المحاولة</button>
+    </div>
+  </div>
+
+  <script>
+    const levelsData = {
+      support: [
+        {
+          id: "sup1",
+          type: "mcq",
+          clue: "🖼️",
+          clueLabel: "رسمة شجرة وجبال",
+          text: "إذا فتحنا هذا الملف على الحاسوب، ماذا نسمي نوعه؟",
+          hint: "انظر إلى الصورة: هل نسمع صوتًا أم نرى صورة؟",
+          options: ["صورة", "صوت", "فيديو"],
+          answer: 0,
+          okMsg: "أحسنت! هذه صورة محفوظة داخل الملف.",
+          noMsg: "جرّب مرة أخرى؛ هذه رسمة نراها بالعين فهي صورة."
+        },
+        {
+          id: "sup2",
+          type: "mcq",
+          clue: "🎵",
+          clueLabel: "رمز نغمة موسيقية",
+          text: "ما نوع هذا الملف؟",
+          hint: "نستمع إليه بالأذن مثل نشيد أو صوت.",
+          options: ["نص", "صوت", "صورة"],
+          answer: 1,
+          okMsg: "ممتاز! الصوت من أنواع الملفات في الحاسوب.",
+          noMsg: "ليس نصًا ولا صورة؛ فكّر فيما نسمعه."
+        },
+        {
+          id: "sup3",
+          type: "mcq",
+          clue: "🧠💾",
+          clueLabel: "ذاكرة تحفظ الأشياء بعد إغلاق الجهاز",
+          text: "إذا أغلقنا الحاسوب ثم رجعنا في الحصة القادمة، أين نجد الملف محفوظًا؟",
+          hint: "المكان الذي يحفظ الأشياء داخل الحاسوب مثل ذاكرتنا.",
+          options: ["في الشاشة", "في ذاكرة الحاسوب", "في لوحة المفاتيح"],
+          answer: 1,
+          okMsg: "رائع! يُحفظ الملف في ذاكرة الحاسوب.",
+          noMsg: "الشاشة تعرض فقط؛ الملف يُحفظ في ذاكرة الحاسوب."
+        }
+      ],
+      standard: [
+        {
+          id: "std1",
+          type: "mcq",
+          clue: "📄🎬",
+          clueLabel: "صفحة مكتوبة ومقطع متحرك",
+          text: "أي من التالي يُعدّ من أنواع الملفات التي تُحفظ في ذاكرة الحاسوب؟",
+          hint: "تذكّر الأقسام الأربعة في ذاكرة الحاسوب.",
+          options: [
+            "نصوص، صور، صوت أو فيديو",
+            "الشاشة والفأرة فقط",
+            "لوحة المفاتيح فقط"
+          ],
+          answer: 0,
+          okMsg: "صحيح! الملف قد يكون نصوصًا أو صورًا أو صوتًا أو فيديو.",
+          noMsg: "انتبه؛ الشاشة والفأرة ولوحة المفاتيح أدوات، أما محتوى الملف فهو نصوص وصور وصوت وفيديو."
+        },
+        {
+          id: "std2",
+          type: "order",
+          clue: "🧩",
+          clueLabel: "ركّب التعريف بالترتيب",
+          text: "رتّب البطاقات التالية لتكوين تعريف الملف الصحيح:",
+          hint: "ابدأ بالمحتوى (نصوص، صور، صوت أو فيديو) ثم مكان الحفظ.",
+          parts: [
+            "نصوص، صور، صوت أو فيديو",
+            "تم حفظه في جهاز الحاسوب",
+            "في مكان يُدعى ذاكرة الحاسوب"
+          ],
+          okMsg: "ممتاز! ركّبت تعريف الملف بشكل صحيح وكامل.",
+          noMsg: "ليس تمامًا؛ جرّب الضغط على «مسح الترتيب» ورتّب من اليمين إلى اليسار."
+        },
+        {
+          id: "std3",
+          type: "mcq",
+          clue: "🔄",
+          clueLabel: "إغلاق الجهاز والعودة إليه",
+          text: "لماذا نجد ملف الصورة موجودًا عند فتح الحاسوب في حصة قادمة؟",
+          hint: "ما دور ذاكرة الحاسوب؟",
+          options: [
+            "لأنه تم حفظه في ذاكرة الحاسوب",
+            "لأن الشاشة تضيء من جديد",
+            "لأن الفأرة تتحرك"
+          ],
+          answer: 0,
+          okMsg: "أحسنت! لأنه تم حفظه في ذاكرة الحاسوب.",
+          noMsg: "السبب هو حفظه داخل ذاكرة الحاسوب."
+        }
+      ],
+      advanced: [
+        {
+          id: "adv1",
+          type: "mcq",
+          clue: "💡",
+          clueLabel: "تحدّي التفكير",
+          text: "لو كتب طالب قصة قصيرة في الحاسوب وأغلق الجهاز دون حفظ، أو لم يكن في ذاكرة الحاسوب، فماذا يميز «الملف» الحقيقي؟",
+          hint: "اربط بين المحتوى وبين الحفظ في ذاكرة الحاسوب.",
+          options: [
+            "أن يكون محتوى (نص/صورة/صوت/فيديو) محفوظًا في ذاكرة الحاسوب",
+            "أن يكون لون خلفيته أزرق فقط",
+            "أن يُعرض على الشاشة فقط دون حفظ"
+          ],
+          answer: 0,
+          okMsg: "إجابة ذكية! وجود المحتوى وحفظه في ذاكرة الحاسوب هو جوهر الملف.",
+          noMsg: "فكّر في ركني التعريف: المحتوى الرقمي والحفظ في ذاكرة الحاسوب."
+        },
+        {
+          id: "adv2",
+          type: "text",
+          clue: "✍️",
+          clueLabel: "أمثلة من عندك",
+          text: "اذكر مثالًا من حياتك أو من الحاسوب لملف (صورة أو صوت أو فيديو أو نص) واشرح لماذا يُسمى ملفًا:",
+          hint: "مثال: صورة رحلة أو نشيد صوتي محفوظ في ذاكرة الحاسوب.",
+          keywords: ["صورة", "صوت", "فيديو", "نص", "ذاكرة", "حفظ", "ملف"],
+          okMsg: "ممتاز! ربطت المثال بمفهوم الملف وحفظه في ذاكرة الحاسوب.",
+          noMsg: "اكتب مثالًا واضحًا لنوع الملف (مثل صورة أو نشيد صوتي أو قصة مكتوبة) واذكر حفظه في ذاكرة الحاسوب."
+        },
+        {
+          id: "adv3",
+          type: "text",
+          clue: "🌟",
+          clueLabel: "إعادة الصياغة",
+          text: "أعد صياغة تعريف الملف بكلماتك الخاصة بحيث يشمل أنواع الملفات ومكان حفظها:",
+          hint: "حاول ذكر (نصوص/صور/صوت/فيديو) و(ذاكرة الحاسوب).",
+          keywords: ["ذاكرة", "حفظ", "نصوص", "صور", "صوت", "فيديو", "ملف"],
+          okMsg: "رائع! صياغتك واضحة وتضم عناصر تعريف الملف الأساسية.",
+          noMsg: "تأكد من تضمين أنواع المحتوى (نصوص، صور، صوت، فيديو) وحفظها في ذاكرة الحاسوب."
+        }
+      ]
+    };
+
+    let currentLevel = "support";
+    let score = 0;
+    const answeredMap = {};
+    const orderState = {};
+
+    function setLevel(level, btnEl) {
+      currentLevel = level;
+      document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderQuestions();
+    }
+
+    function addPointsOnce(qId, pts) {
+      if (!answeredMap[qId]) {
+        answeredMap[qId] = true;
+        score += pts;
+        updateScore();
+      }
+    }
+
+    function updateScore() {
+      document.getElementById("scoreDisplay").textContent = `النقاط: ${score}`;
+      const name = document.getElementById("studentName").value.trim();
+      const greeting = name ? `يا ${name}، ` : "";
+      document.getElementById("summaryText").textContent =
+        `${greeting}جمعت حتى الآن (${score}) نقطة. استمر في الإجابة لإتقان تعريف الملف!`;
+    }
+
+    function toggleHint(hintId) {
+      const el = document.getElementById(hintId);
+      el.className = "feedback show hint";
+    }
+
+    function checkMcq(qId, chosenIdx, correctIdx, okMsg, noMsg) {
+      const fb = document.getElementById(`fb-${qId}`);
+      const btns = document.querySelectorAll(`[data-q="${qId}"]`);
+      btns.forEach((b, idx) => {
+        b.classList.remove("correct", "wrong");
+        if (idx === correctIdx) b.classList.add("correct");
+        else if (idx === chosenIdx) b.classList.add("wrong");
+      });
+
+      if (chosenIdx === correctIdx) {
+        fb.textContent = okMsg;
+        fb.className = "feedback show ok";
+        addPointsOnce(qId, 10);
+      } else {
+        fb.textContent = noMsg;
+        fb.className = "feedback show no";
+      }
+    }
+
+    function pickPart(qId, partText, chipEl) {
+      if (!orderState[qId]) orderState[qId] = [];
+      if (orderState[qId].includes(partText)) return;
+      orderState[qId].push(partText);
+      chipEl.classList.add("selected");
+      renderPicked(qId);
+    }
+
+    function clearOrder(qId) {
+      orderState[qId] = [];
+      document.querySelectorAll(`[data-order-q="${qId}"]`).forEach(c => c.classList.remove("selected"));
+      renderPicked(qId);
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.className = "feedback";
+    }
+
+    function renderPicked(qId) {
+      const box = document.getElementById(`picked-${qId}`);
+      const list = orderState[qId] || [];
+      if (!list.length) {
+        box.innerHTML = `<span style="color:#9CA3AF; font-size:0.95rem;">اضغط على البطاقات أعلاه لترتيبها هنا...</span>`;
+        return;
+      }
+      box.innerHTML = list.map((txt, i) =>
+        `<span class="chip">${i + 1}. ${txt}</span>`
+      ).join("");
+    }
+
+    function checkOrder(qId, expectedParts, okMsg, noMsg) {
+      const picked = orderState[qId] || [];
+      const fb = document.getElementById(`fb-${qId}`);
+      const isMatch =
+        picked.length === expectedParts.length &&
+        picked.every((val, idx) => val === expectedParts[idx]);
+
+      if (isMatch) {
+        fb.textContent = okMsg;
+        fb.className = "feedback show ok";
+        addPointsOnce(qId, 15);
+      } else {
+        fb.textContent = noMsg;
+        fb.className = "feedback show no";
+      }
+    }
+
+    function checkOpenText(qId, keywords, okMsg, noMsg) {
+      const val = document.getElementById(`txt-${qId}`).value.trim();
+      const fb = document.getElementById(`fb-${qId}`);
+      const matches = keywords.filter(k => val.includes(k));
+      if (val.length >= 12 && matches.length >= 2) {
+        fb.textContent = okMsg;
+        fb.className = "feedback show ok";
+        addPointsOnce(qId, 15);
+      } else {
+        fb.textContent = noMsg;
+        fb.className = "feedback show no";
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const list = levelsData[currentLevel];
+
+      container.innerHTML = list.map((q, index) => {
+        let bodyHtml = "";
+
+        if (q.type === "mcq") {
+          bodyHtml = `<div class="options">` +
+            q.options.map((opt, idx) =>
+              `<button class="option-btn" data-q="${q.id}" onclick="checkMcq('${q.id}', ${idx}, ${q.answer}, '${q.okMsg.replace(/'/g, "\\'")}', '${q.noMsg.replace(/'/g, "\\'")}')">${opt}</button>`
+            ).join("") +
+            `</div>`;
+        } else if (q.type === "order") {
+          const shuffled = [...q.parts].sort();
+          bodyHtml = `
+            <div class="order-area">` +
+              shuffled.map(p =>
+                `<button class="chip" data-order-q="${q.id}" onclick="pickPart('${q.id}', '${p.replace(/'/g, "\\'")}', this)">${p}</button>`
+              ).join("") +
+            `</div>
+            <div class="picked-box" id="picked-${q.id}">
+              <span style="color:#9CA3AF; font-size:0.95rem;">اضغط على البطاقات أعلاه لترتيبها هنا...</span>
+            </div>
+            <button class="action-btn" onclick="checkOrder('${q.id}', ${JSON.stringify(q.parts).replace(/"/g, """)}, '${q.okMsg.replace(/'/g, "\\'")}', '${q.noMsg.replace(/'/g, "\\'")}')">تحقق من الترتيب</button>
+            <button class="action-btn secondary" onclick="clearOrder('${q.id}')">مسح الترتيب</button>
+          `;
+        } else if (q.type === "text") {
+          bodyHtml = `
+            <textarea id="txt-${q.id}" rows="3" placeholder="اكتب إجابتك هنا..."></textarea>
+            <button class="action-btn" onclick="checkOpenText('${q.id}', ${JSON.stringify(q.keywords).replace(/"/g, """)}, '${q.okMsg.replace(/'/g, "\\'")}', '${q.noMsg.replace(/'/g, "\\'")}')">تحقق من الإجابة</button>
+          `;
+        }
+
+        return `
+          <div class="card">
+            <div class="q-header">
+              <span class="q-num">سؤال ${index + 1}</span>
+              <button class="hint-btn" onclick="toggleHint('hint-${q.id}')">💡 تلميح</button>
+            </div>
+            <div class="q-text">${q.text}</div>
+            <div class="visual-clue">
+              <span>${q.clue}</span>
+              <span class="label">${q.clueLabel}</span>
+            </div>
+            ${bodyHtml}
+            <div class="feedback" id="hint-${q.id}">تلميح: ${q.hint}</div>
+            <div class="feedback" id="fb-${q.id}"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetWorksheet() {
+      score = 0;
+      Object.keys(answeredMap).forEach(k => delete answeredMap[k]);
+      Object.keys(orderState).forEach(k => delete orderState[k]);
+      updateScore();
+      renderQuestions();
+    }
+
+    renderQuestions();
+  </script>
+</body>
+</html>
